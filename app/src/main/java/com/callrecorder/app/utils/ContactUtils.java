@@ -28,7 +28,10 @@ public class ContactUtils {
         try {
             cursor = context.getContentResolver().query(uri, projection, null, null, null);
             if (cursor != null && cursor.moveToFirst()) {
-                contactName = cursor.getString(cursor.getColumnIndex(ContactsContract.PhoneLookup.DISPLAY_NAME));
+                int index = cursor.getColumnIndex(ContactsContract.PhoneLookup.DISPLAY_NAME);
+                if (index != -1) {
+                    contactName = cursor.getString(index);
+                }
             }
         } catch (Exception e) {
             e.printStackTrace();
