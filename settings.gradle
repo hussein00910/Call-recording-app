@@ -1,1 +1,2 @@
-rootproject.name = "Call-recording-app" 
+rootProject.name = "Call-recording-app"
+include ':app'

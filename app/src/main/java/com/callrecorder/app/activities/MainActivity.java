@@ -34,7 +34,8 @@ public class MainActivity extends AppCompatActivity {
             Manifest.permission.READ_CALL_LOG,
             Manifest.permission.PROCESS_OUTGOING_CALLS,
             Manifest.permission.READ_CONTACTS,
-            Manifest.permission.WRITE_EXTERNAL_STORAGE
+            Manifest.permission.WRITE_EXTERNAL_STORAGE,
+            Manifest.permission.POST_NOTIFICATIONS
     };
 
     private RecordingsViewModel viewModel;
@@ -71,17 +72,14 @@ public class MainActivity extends AppCompatActivity {
                 @Override
                 public boolean onNavigationItemSelected(@NonNull MenuItem item) {
                     Fragment selectedFragment = null;
+                    int itemId = item.getItemId();
 
-                    switch (item.getItemId()) {
-                        case R.id.nav_recordings:
-                            selectedFragment = new RecordingsFragment();
-                            break;
-                        case R.id.nav_contacts:
-                            selectedFragment = new ContactsFragment();
-                            break;
-                        case R.id.nav_settings:
-                            selectedFragment = new SettingsFragment();
-                            break;
+                    if (itemId == R.id.nav_recordings) {
+                        selectedFragment = new RecordingsFragment();
+                    } else if (itemId == R.id.nav_contacts) {
+                        selectedFragment = new ContactsFragment();
+                    } else if (itemId == R.id.nav_settings) {
+                        selectedFragment = new SettingsFragment();
                     }
 
                     if (selectedFragment != null) {

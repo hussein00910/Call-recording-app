@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">تسجيل المكالمات</string>
+    <string name="nav_recordings">التسجيلات</string>
+    <string name="nav_contacts">جهات الاتصال</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="empty_recordings">لا توجد تسجيلات بعد</string>
+    <string name="search_hint">بحث...</string>
+</resources>
